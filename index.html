@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI-медиа-экосистема — для Марины Башко</title>
+<meta name="description" content="Стратегия превращения экспертности в долгосрочный digital-актив. SEO-сайт, экспертный блог и AI-система масштабирования контента." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:       '#0B0F14',
+          graphite:  '#1A1F26',
+          muted:     '#5B6472',
+          line:      '#E8E5DE',
+          paper:     '#FAFAF7',
+          paperdim:  '#F2F0EA',
+          accent:    '#0F766E',
+          accentdk:  '#0B5C56',
+          accentlt:  '#E8F5F2',
+        },
+        fontFamily: {
+          sans:    ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        },
+        letterSpacing: {
+          tightest: '-0.04em',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { background: #FAFAF7; color: #0B0F14; font-family: 'Inter', sans-serif; }
+
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    opacity: .035; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.9'/></svg>");
+  }
+  .glow {
+    position: absolute; border-radius: 9999px; filter: blur(80px);
+    background: radial-gradient(closest-side, rgba(15,118,110,.22), transparent 70%);
+    pointer-events: none;
+  }
+  .hairline { border-color: #E8E5DE; }
+  .chip {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .35rem .7rem; border-radius: 999px;
+    background: rgba(15,118,110,.06); color: #0F766E;
+    font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; font-weight: 500;
+    border: 1px solid rgba(15,118,110,.18);
+  }
+  .chip .dot { width: 6px; height: 6px; border-radius: 999px; background: #0F766E; box-shadow: 0 0 0 4px rgba(15,118,110,.12); }
+
+  .card { background: #fff; border: 1px solid #E8E5DE; border-radius: 18px; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 24px 60px -28px rgba(11,15,20,.18); border-color: #D6D2C7; }
+  .card-num { font-family: 'Instrument Serif', serif; font-size: 3rem; line-height: 1; color: #0F766E; }
+
+  .num-big { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.04em; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: 1rem 1.5rem; border-radius: 999px;
+    background: #0B0F14; color: #FAFAF7; font-weight: 500;
+    transition: transform .25s ease, background .25s ease;
+  }
+  .btn-primary:hover { background: #0F766E; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: 1rem 1.5rem; border-radius: 999px;
+    border: 1px solid #E8E5DE; color: #1A1F26;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .btn-ghost:hover { border-color: #0F766E; background: rgba(15,118,110,.04); }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-stagger > * { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal-stagger.in > * { opacity: 1; transform: none; }
+  .reveal-stagger.in > *:nth-child(2) { transition-delay: .08s; }
+  .reveal-stagger.in > *:nth-child(3) { transition-delay: .16s; }
+  .reveal-stagger.in > *:nth-child(4) { transition-delay: .24s; }
+  .reveal-stagger.in > *:nth-child(5) { transition-delay: .32s; }
+  .reveal-stagger.in > *:nth-child(6) { transition-delay: .40s; }
+  .reveal-stagger.in > *:nth-child(7) { transition-delay: .48s; }
+  .reveal-stagger.in > *:nth-child(8) { transition-delay: .56s; }
+
+  .glass {
+    background: rgba(255,255,255,.55);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border: 1px solid rgba(232,229,222,.7);
+  }
+
+  .flow-node {
+    border: 1px solid #E8E5DE; background: #fff; border-radius: 14px;
+    padding: .85rem 1rem; font-size: .85rem; color: #1A1F26;
+    display: inline-flex; align-items: center; gap: .55rem;
+    box-shadow: 0 1px 0 #F2F0EA inset;
+  }
+  .flow-node .pulse { width: 7px; height: 7px; border-radius: 999px; background: #0F766E; box-shadow: 0 0 0 4px rgba(15,118,110,.12); }
+  .flow-arrow { color: #B8B3A6; user-select: none; }
+
+  /* mock browser frame */
+  .browser {
+    border: 1px solid #E8E5DE; border-radius: 16px; overflow: hidden;
+    background: #fff; box-shadow: 0 40px 80px -40px rgba(11,15,20,.25);
+  }
+  .browser-bar {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .6rem .9rem; background: #F7F5EF; border-bottom: 1px solid #E8E5DE;
+  }
+  .dot-r { width: 10px; height: 10px; border-radius: 999px; background: #E0DCCF; }
+
+  .multiply-line {
+    height: 1px; background: linear-gradient(to right, transparent, #D6D2C7, transparent);
+  }
+
+  /* SEO chip */
+  .seo-chip {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .55rem .85rem; border-radius: 999px;
+    background: #fff; border: 1px solid #E8E5DE;
+    color: #1A1F26; font-size: .85rem;
+  }
+  .seo-chip svg { color: #0F766E; }
+
+  /* Hero ambient ring */
+  .ring-soft {
+    position: absolute; border: 1px solid rgba(11,15,20,.06); border-radius: 9999px;
+  }
+
+  .price-card { position: relative; overflow: hidden; }
+  .price-card .accent-blob {
+    position: absolute; right: -40px; top: -40px; width: 220px; height: 220px;
+    background: radial-gradient(closest-side, rgba(15,118,110,.18), transparent 70%);
+    filter: blur(10px);
+  }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .25s ease; }
+
+  /* small util */
+  .hyphenate { hyphens: auto; }
+  ::selection { background: #0F766E; color: #FAFAF7; }
+</style>
+</head>
+
+<body class="overflow-x-hidden">
+
+<div class="grain"></div>
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 mt-4">
+    <nav class="glass rounded-full px-5 md:px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-paper text-sm font-display">B</div>
+        <div class="leading-tight">
+          <div class="text-[13px] font-medium">Предложение для Марины Башко</div>
+          <div class="text-[11px] text-muted">Конфиденциальный документ</div>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-7 text-[13px] text-graphite">
+        <a href="#solution" class="hover:text-accent transition">Решение</a>
+        <a href="#how" class="hover:text-accent transition">Как работает</a>
+        <a href="#seo" class="hover:text-accent transition">SEO</a>
+        <a href="#pricing" class="hover:text-accent transition">Стоимость</a>
+      </div>
+      <a href="#cta" class="btn-primary text-[13px] py-2.5 px-4">
+        Обсудить запуск
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative pt-40 md:pt-48 pb-24 md:pb-32">
+  <div class="glow" style="width:520px;height:520px;top:-80px;right:-80px;"></div>
+  <div class="glow" style="width:380px;height:380px;bottom:-120px;left:-100px;opacity:.6;"></div>
+  <div class="ring-soft" style="width:780px;height:780px;top:-260px;right:-260px;"></div>
+  <div class="ring-soft" style="width:1080px;height:1080px;top:-400px;right:-400px;"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 md:px-10">
+    <div class="reveal">
+      <span class="chip"><span class="dot"></span>AI-медиа-стратегия · 2026</span>
+    </div>
+
+    <h1 class="reveal mt-8 font-display font-normal tracking-tightest text-[44px] md:text-[78px] leading-[0.98] max-w-5xl">
+      Сайт, который <span class="italic text-accent">приводит клиентов</span><br/>
+      из поиска — и продаёт ваш курс
+    </h1>
+
+    <p class="reveal mt-8 max-w-2xl text-[17px] md:text-[19px] leading-relaxed text-muted">
+      Делаем экспертный сайт с блогом, который через 3–4 месяца приносит ~5 000 посетителей
+      из Яндекса и Google каждый месяц. Из них 0,5–1% покупают ваш курс за 13 000 ₽ —
+      это <span class="text-graphite">от 325 000 до 650 000 ₽ выручки</span> на автомате.
+      Плюс AI-помощник, который превращает одну вашу статью в посты для всех каналов.
+    </p>
+
+    <div class="reveal mt-10 flex flex-wrap items-center gap-3">
+      <a href="#cta" class="btn-primary">
+        Обсудить запуск проекта
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero visual: schematic flow -->
+    <div class="reveal mt-20 md:mt-28">
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dot-r"></span><span class="dot-r"></span><span class="dot-r"></span>
+          <div class="ml-3 text-xs text-muted flex items-center gap-2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Z"/></svg>
+            gomeopat-bashko.ru / media-system
+          </div>
+        </div>
+
+        <div class="p-6 md:p-10 bg-gradient-to-b from-paper to-white">
+          <div class="grid md:grid-cols-[1.2fr_auto_1fr_auto_1.4fr] gap-6 md:gap-3 items-center">
+
+            <!-- Source -->
+            <div class="text-center md:text-left">
+              <div class="text-[11px] uppercase tracking-widest text-muted mb-3">Источник</div>
+              <div class="card p-5">
+                <div class="text-[12px] text-muted">экспертная статья</div>
+                <div class="font-display text-2xl mt-1 leading-tight">Иммунитет у детей: что говорит наука</div>
+                <div class="mt-4 flex items-center gap-2 text-[12px] text-muted">
+                  <span class="w-2 h-2 rounded-full bg-accent"></span> опубликовано на сайте
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-arrow text-center hidden md:block">
+              <svg width="40" height="20" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 10h36M28 3l8 7-8 7"/></svg>
+            </div>
+
+            <!-- AI Engine -->
+            <div class="text-center">
+              <div class="text-[11px] uppercase tracking-widest text-muted mb-3">AI Engine</div>
+              <div class="card p-5 bg-ink text-paper border-ink">
+                <div class="flex items-center justify-center gap-2 text-[12px] opacity-70">
+                  <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span> AI Repurposing
+                </div>
+                <div class="mt-3 font-display text-2xl">repurpose.ai</div>
+                <div class="mt-2 text-[12px] opacity-60">генерация · адаптация · публикация</div>
+              </div>
+            </div>
+
+            <div class="flow-arrow text-center hidden md:block">
+              <svg width="40" height="20" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 10h36M28 3l8 7-8 7"/></svg>
+            </div>
+
+            <!-- Outputs -->
+            <div>
+              <div class="text-[11px] uppercase tracking-widest text-muted mb-3 text-center md:text-left">Каналы дистрибуции</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="flow-node"><span class="pulse"></span>Telegram</div>
+                <div class="flow-node"><span class="pulse"></span>Дзен</div>
+                <div class="flow-node"><span class="pulse"></span>Threads</div>
+                <div class="flow-node"><span class="pulse"></span>SEO-блог</div>
+                <div class="flow-node"><span class="pulse"></span>Email</div>
+                <div class="flow-node"><span class="pulse"></span>FAQ-блоки</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="reveal-stagger mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-line rounded-2xl overflow-hidden">
+      <div class="bg-paper p-6">
+        <div class="num-big text-4xl">5 000</div>
+        <div class="mt-2 text-sm text-muted">посетителей из поиска в месяц — цель на 3–4 мес</div>
+      </div>
+      <div class="bg-paper p-6">
+        <div class="num-big text-4xl">25–50</div>
+        <div class="mt-2 text-sm text-muted">покупок курса в месяц — при 0,5–1% конверсии</div>
+      </div>
+      <div class="bg-paper p-6">
+        <div class="num-big text-4xl">от 325 000 ₽</div>
+        <div class="mt-2 text-sm text-muted">выручка с курса каждый месяц — без рекламы</div>
+      </div>
+      <div class="bg-paper p-6">
+        <div class="num-big text-4xl">~1 час</div>
+        <div class="mt-2 text-sm text-muted">ваше время на одну статью — остальное делает AI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ ANALYSIS ============ -->
+<section id="problem" class="relative py-24 md:py-32 border-t hairline">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-muted">
+      <span class="w-8 h-px bg-muted/40"></span> 01 — Контекст
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Текущие ограничения<br/>экспертного контента
+    </h2>
+
+    <p class="reveal mt-6 max-w-2xl text-muted text-lg">
+      Каналы экспертного присутствия сегодня устроены так, что ценный материал
+      исчезает в ленте через несколько часов. Экспертность не накапливается.
+    </p>
+
+    <div class="reveal-stagger mt-14 grid md:grid-cols-3 gap-5">
+      <div class="card p-7">
+        <div class="card-num">01</div>
+        <div class="mt-5 font-medium text-lg">Контент быстро теряет охваты</div>
+        <p class="mt-3 text-muted text-[15px] leading-relaxed">
+          Алгоритмы соцсетей дают пост короткое окно жизни. Публикация недели становится невидимой за сутки.
+        </p>
+      </div>
+      <div class="card p-7">
+        <div class="card-num">02</div>
+        <div class="mt-5 font-medium text-lg">Материал живёт только внутри платформы</div>
+        <p class="mt-3 text-muted text-[15px] leading-relaxed">
+          Telegram-канал — закрытая экосистема. Поисковики туда не заходят, новая аудитория не находит экспертизу.
+        </p>
+      </div>
+      <div class="card p-7">
+        <div class="card-num">03</div>
+        <div class="mt-5 font-medium text-lg">Нет постоянного SEO-трафика</div>
+        <p class="mt-3 text-muted text-[15px] leading-relaxed">
+          Люди ищут ответы в Google и Яндексе ежедневно — но эксперт в этих результатах отсутствует.
+        </p>
+      </div>
+      <div class="card p-7">
+        <div class="card-num">04</div>
+        <div class="mt-5 font-medium text-lg">Экспертность не работает как актив</div>
+        <p class="mt-3 text-muted text-[15px] leading-relaxed">
+          Знания и опыт не превращаются в долгосрочный digital-капитал — нет точки накопления.
+        </p>
+      </div>
+      <div class="card p-7">
+        <div class="card-num">05</div>
+        <div class="mt-5 font-medium text-lg">Статьи не масштабируются</div>
+        <p class="mt-3 text-muted text-[15px] leading-relaxed">
+          Каждый новый канал — ручная переработка одного и того же материала. Время эксперта уходит на рутину.
+        </p>
+      </div>
+      <div class="card p-7">
+        <div class="card-num">06</div>
+        <div class="mt-5 font-medium text-lg">Большая часть контента теряется</div>
+        <p class="mt-3 text-muted text-[15px] leading-relaxed">
+          Прямые эфиры, ответы в чатах, аудио-разборы — всё это ценный материал, который никуда не превращается.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SOLUTION ============ -->
+<section id="solution" class="relative py-24 md:py-32 bg-paperdim border-t hairline">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-muted">
+      <span class="w-8 h-px bg-muted/40"></span> 02 — Решение
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Два продукта,<br/>работающих вместе
+    </h2>
+
+    <p class="reveal mt-6 max-w-2xl text-muted text-lg">
+      Сначала — сайт с блогом, который через полгода–год начинает приводить аудиторию из поиска.
+      Сверху — AI-помощник, который из одной вашей статьи делает контент для Telegram, Дзена и рассылки.
+      Вы пишете один раз — публикуется везде.
+    </p>
+
+    <!-- PRODUCT 1 -->
+    <div class="reveal mt-20 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+      <div>
+        <div class="chip"><span class="dot"></span>Продукт 01</div>
+        <h3 class="mt-5 font-display tracking-tightest text-[34px] md:text-[44px] leading-[1.05]">
+          Сайт с экспертным блогом
+        </h3>
+        <p class="mt-5 text-muted text-[16px] leading-relaxed">
+          Ваш собственный сайт со статьями, которые отвечают на вопросы родителей и пациентов
+          в Яндексе и Google. Каждая статья продолжает приводить вам аудиторию месяцами —
+          в отличие от поста в Telegram, который живёт сутки.
+        </p>
+        <p class="mt-4 text-graphite text-[15px] leading-relaxed">
+          <span class="font-medium">Цель на 3–4 месяца:</span> 5 000+ посетителей в месяц.
+          Дальше блог работает на вас сам, без рекламного бюджета.
+        </p>
+
+        <ul class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[14.5px]">
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Современный дизайн</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Экспертный блог</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>SEO-структура</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Категории статей</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Страницы под запросы</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Интеграция Telegram</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Формы захвата</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Подписка</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Mobile-first адаптив</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Высокая скорость</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Готовность к AI-модулям</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Аналитика и метрики</li>
+        </ul>
+      </div>
+
+      <!-- mockup -->
+      <div class="relative">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="dot-r"></span><span class="dot-r"></span><span class="dot-r"></span>
+            <div class="ml-3 text-xs text-muted">gomeopat-bashko.ru / blog</div>
+          </div>
+          <div class="p-6 md:p-8">
+            <div class="text-[11px] uppercase tracking-widest text-muted">Раздел · Иммунитет детей</div>
+            <h4 class="mt-2 font-display text-2xl md:text-3xl leading-tight">Почему ребёнок часто болеет: что говорит современная иммунология</h4>
+            <div class="mt-3 text-xs text-muted">Читать · 7 мин · обновлено в марте</div>
+
+            <div class="mt-5 space-y-2">
+              <div class="h-2 rounded bg-line"></div>
+              <div class="h-2 rounded bg-line w-11/12"></div>
+              <div class="h-2 rounded bg-line w-9/12"></div>
+              <div class="h-2 rounded bg-line w-10/12"></div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-3">
+              <div class="rounded-xl border hairline p-3">
+                <div class="text-[10px] uppercase text-muted tracking-widest">Категория</div>
+                <div class="mt-1 text-sm">Дети</div>
+              </div>
+              <div class="rounded-xl border hairline p-3">
+                <div class="text-[10px] uppercase text-muted tracking-widest">Категория</div>
+                <div class="mt-1 text-sm">Иммунитет</div>
+              </div>
+              <div class="rounded-xl border hairline p-3">
+                <div class="text-[10px] uppercase text-muted tracking-widest">Категория</div>
+                <div class="mt-1 text-sm">ОРВИ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- mobile peek -->
+        <div class="absolute -bottom-10 -right-2 md:-right-6 w-40 md:w-48 rotate-3">
+          <div class="browser rounded-[26px]">
+            <div class="browser-bar !py-2">
+              <span class="dot-r !w-2 !h-2"></span><span class="dot-r !w-2 !h-2"></span><span class="dot-r !w-2 !h-2"></span>
+            </div>
+            <div class="p-3">
+              <div class="text-[9px] uppercase text-muted tracking-widest">Блог</div>
+              <div class="mt-1 font-display text-sm leading-tight">Иммунитет у детей</div>
+              <div class="mt-2 h-1.5 rounded bg-line"></div>
+              <div class="mt-1 h-1.5 rounded bg-line w-9/12"></div>
+              <div class="mt-1 h-1.5 rounded bg-line w-10/12"></div>
+              <div class="mt-3 h-7 rounded-md bg-ink"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="mt-28 md:mt-36 multiply-line"></div>
+
+    <!-- PRODUCT 2 -->
+    <div class="reveal mt-20 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+      <!-- flow visual -->
+      <div class="order-2 md:order-1">
+        <div class="card p-7 md:p-9 relative overflow-hidden">
+          <div class="absolute -top-10 -left-10 w-56 h-56 rounded-full" style="background:radial-gradient(closest-side, rgba(15,118,110,.16), transparent 70%);"></div>
+
+          <div class="relative">
+            <div class="flex items-center gap-2 text-[11px] uppercase tracking-widest text-muted">
+              <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span> Пример: что получится из одной статьи
+            </div>
+
+            <div class="mt-5 grid grid-cols-[auto_1fr] items-center gap-3">
+              <div class="flow-node">Ваша статья «Иммунитет у ребёнка»</div>
+              <div class="h-px bg-line"></div>
+            </div>
+
+            <div class="mt-2 text-[12px] text-muted ml-1">Через 15 минут после публикации AI сам делает:</div>
+
+            <div class="my-4 ml-4 border-l hairline pl-5 space-y-3">
+              <div class="flow-node w-full justify-between"><span><span class="pulse"></span> 1 пост для Telegram-канала</span><span class="text-xs text-muted">готов</span></div>
+              <div class="flow-node w-full justify-between"><span><span class="pulse"></span> 20 коротких заметок для Threads</span><span class="text-xs text-muted">готовы</span></div>
+              <div class="flow-node w-full justify-between"><span><span class="pulse"></span> 5 публикаций для Дзена</span><span class="text-xs text-muted">готовы</span></div>
+              <div class="flow-node w-full justify-between"><span><span class="pulse"></span> 1 письмо для email-рассылки</span><span class="text-xs text-muted">готово</span></div>
+              <div class="flow-node w-full justify-between"><span><span class="pulse"></span> FAQ-блок для сайта</span><span class="text-xs text-muted">готов</span></div>
+              <div class="flow-node w-full justify-between"><span><span class="pulse"></span> Карточки с цитатами для соцсетей</span><span class="text-xs text-muted">готовы</span></div>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3 text-[12px] text-muted">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l3 2"/></svg>
+              Вы проверяете, нажимаете «опубликовать» — AI разносит по всем каналам.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-1 md:order-2">
+        <div class="chip"><span class="dot"></span>Продукт 02</div>
+        <h3 class="mt-5 font-display tracking-tightest text-[34px] md:text-[44px] leading-[1.05]">
+          AI-помощник для контента
+        </h3>
+        <p class="mt-5 text-muted text-[16px] leading-relaxed">
+          Простыми словами: вы пишете одну статью — AI сам делает из неё пост для Telegram,
+          заметки для Threads, статью для Дзена и письмо для рассылки.
+          Раньше это занимало у редактора целый день. Теперь — 15 минут и кнопка «опубликовать».
+        </p>
+
+        <div class="mt-6 rounded-xl border hairline bg-paper p-5">
+          <div class="text-[11px] uppercase tracking-widest text-muted">Что это даёт лично вам</div>
+          <ul class="mt-4 space-y-3 text-[14.5px]">
+            <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" class="mt-1 shrink-0"><path d="M20 6 9 17l-5-5"/></svg>Вы тратите ~1 час на статью вместо целого дня на пересборку под каждый канал</li>
+            <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" class="mt-1 shrink-0"><path d="M20 6 9 17l-5-5"/></svg>Каналы выходят регулярно, даже когда вы заняты пациентами</li>
+            <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" class="mt-1 shrink-0"><path d="M20 6 9 17l-5-5"/></svg>Перед публикацией вы видите готовый материал — последнее слово всегда за вами</li>
+            <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" class="mt-1 shrink-0"><path d="M20 6 9 17l-5-5"/></svg>AI учится на ваших текстах и со временем пишет похоже на вас</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="relative py-24 md:py-32 border-t hairline">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-muted">
+      <span class="w-8 h-px bg-muted/40"></span> 03 — Механика
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Как это работает
+    </h2>
+
+    <p class="reveal mt-6 max-w-2xl text-muted text-lg">
+      Со стороны эксперта — четыре простых шага. Большую часть работы делает AI.
+    </p>
+
+    <div class="reveal-stagger mt-16 grid md:grid-cols-4 gap-px bg-line rounded-2xl overflow-hidden">
+      <div class="bg-paper p-7 md:p-8">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Шаг 01 · вы</div>
+        <div class="mt-6 num-big text-5xl">→</div>
+        <div class="mt-5 font-medium text-lg">Пишете статью</div>
+        <p class="mt-3 text-muted text-[14.5px] leading-relaxed">
+          Одну экспертную статью на сайт. ~1 час вашего времени.
+        </p>
+      </div>
+      <div class="bg-paper p-7 md:p-8">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Шаг 02 · AI</div>
+        <div class="mt-6 num-big text-5xl">⌘</div>
+        <div class="mt-5 font-medium text-lg">Разбирает текст</div>
+        <p class="mt-3 text-muted text-[14.5px] leading-relaxed">
+          Выделяет главные мысли, цитаты, вопросы. Готовится к адаптации под каналы.
+        </p>
+      </div>
+      <div class="bg-paper p-7 md:p-8">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Шаг 03 · AI</div>
+        <div class="mt-6 num-big text-5xl">⊞</div>
+        <div class="mt-5 font-medium text-lg">Делает версии</div>
+        <p class="mt-3 text-muted text-[14.5px] leading-relaxed">
+          Пост для Telegram, заметки для Threads, статья для Дзена, рассылка, FAQ, цитаты.
+        </p>
+      </div>
+      <div class="bg-paper p-7 md:p-8">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Шаг 04 · вы + AI</div>
+        <div class="mt-6 num-big text-5xl">↗</div>
+        <div class="mt-5 font-medium text-lg">Вы согласовываете — AI публикует</div>
+        <p class="mt-3 text-muted text-[14.5px] leading-relaxed">
+          Просматриваете готовое, жмёте «опубликовать». Каналы выходят по расписанию.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ BENEFITS ============ -->
+<section class="relative py-24 md:py-32 bg-paperdim border-t hairline">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-muted">
+      <span class="w-8 h-px bg-muted/40"></span> 04 — Эффект
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Что даёт система
+    </h2>
+
+    <div class="reveal-stagger mt-14 grid md:grid-cols-4 sm:grid-cols-2 gap-5">
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-9"/><path d="M14 6h7v7"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Рост органического трафика</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">Поисковый трафик из Google и Яндекса начинает работать на эксперта 24/7.</p>
+      </div>
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Масштабирование экспертности</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">Одна публикация работает во всех каналах одновременно.</p>
+      </div>
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M12 22v-6M2 12h6M22 12h-6M4.93 4.93l4.24 4.24M19.07 19.07l-4.24-4.24M4.93 19.07l4.24-4.24M19.07 4.93l-4.24 4.24"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Снижение ручной работы</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">Эксперт не переписывает один и тот же материал под разные форматы.</p>
+      </div>
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Единая экосистема</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">Все каналы работают как один организм, не как разрозненные площадки.</p>
+      </div>
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Узнаваемость</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">Эксперт встречается аудитории чаще — и в большем количестве форматов.</p>
+      </div>
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V8M20 21V3M12 21V13"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Постоянное присутствие в поиске</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">SEO-страницы продолжают приносить аудиторию через месяцы и годы.</p>
+      </div>
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Повышение доверия</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">Собственная медиа-платформа усиливает экспертный статус.</p>
+      </div>
+      <div class="card p-6">
+        <div class="text-accent">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12c3-6 15-6 18 0M3 12c3 6 15 6 18 0"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div class="mt-5 font-medium">Рост LTV аудитории</div>
+        <p class="mt-2 text-muted text-[14px] leading-relaxed">Аудитория остаётся в орбите эксперта дольше — больше точек контакта.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SEO STRATEGY ============ -->
+<section id="seo" class="relative py-24 md:py-32 border-t hairline">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-muted">
+      <span class="w-8 h-px bg-muted/40"></span> 05 — SEO стратегия
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Откуда возьмутся<br/>5 000 посетителей в месяц
+    </h2>
+
+    <p class="reveal mt-6 max-w-3xl text-muted text-lg">
+      Родители и пациенты каждый день задают одни и те же вопросы Яндексу и Google.
+      Только в России эти запросы ищут <span class="text-graphite">сотни тысяч раз в месяц</span>.
+      Ваши статьи будут отвечать на них — и приводить читателей к вам, а не к конкурентам.
+    </p>
+
+    <div class="reveal mt-12 card p-7 md:p-10">
+      <div class="text-[11px] uppercase tracking-widest text-muted">Семантические направления</div>
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> аллергия у ребёнка</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> частые ОРВИ</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> атопический дерматит</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> иммунитет у детей</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> хронические заболевания</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> психосоматика</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> восстановление после болезни</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> классическая гомеопатия</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> подход к лечению ребёнка</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> сопровождение пациентов</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> курсы для родителей</span>
+        <span class="seo-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> подготовка к сезону</span>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-5">
+        <div class="rounded-xl border hairline p-5">
+          <div class="text-[11px] uppercase tracking-widest text-muted">Месяц 1</div>
+          <div class="mt-2 num-big text-3xl text-accent">500–1 500</div>
+          <div class="mt-1 text-[13.5px] text-muted">первых посетителей · сайт начинает индексироваться</div>
+        </div>
+        <div class="rounded-xl border hairline p-5">
+          <div class="text-[11px] uppercase tracking-widest text-muted">Месяц 2–3</div>
+          <div class="mt-2 num-big text-3xl text-accent">2 000–4 000</div>
+          <div class="mt-1 text-[13.5px] text-muted">в месяц · статьи выходят в топ по части запросов</div>
+        </div>
+        <div class="rounded-xl border hairline p-5 bg-ink text-paper border-ink">
+          <div class="text-[11px] uppercase tracking-widest text-paper/60">Месяц 3–4</div>
+          <div class="mt-2 num-big text-3xl text-accent">5 000+</div>
+          <div class="mt-1 text-[13.5px] text-paper/70">в месяц · блог работает как стабильный канал продаж курса</div>
+        </div>
+      </div>
+
+      <div class="mt-6 text-[13px] text-muted">
+        Это реалистичные цифры для экспертного блога в нише с подобной семантикой — без рекламного бюджета,
+        только за счёт качественного контента и SEO-структуры.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ MULTIPLICATION ============ -->
+<section class="relative py-24 md:py-32 bg-ink text-paper border-t hairline">
+  <div class="glow" style="width:520px;height:520px;top:-150px;left:-100px;opacity:.6;"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-paper/50">
+      <span class="w-8 h-px bg-paper/30"></span> 06 — Что получится из одной статьи
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Одна статья = <span class="italic text-accent">десятки касаний</span>
+    </h2>
+
+    <p class="reveal mt-6 max-w-2xl text-paper/60 text-lg">
+      Каждая публикация превращается в контентную сеть. Один материал — десятки точек входа для новой аудитории.
+    </p>
+
+    <div class="reveal mt-16 grid md:grid-cols-[1fr_auto_2fr] gap-10 items-center">
+
+      <div class="rounded-2xl border border-paper/15 p-8 bg-paper/[0.04]">
+        <div class="text-[11px] uppercase tracking-widest text-paper/50">Источник</div>
+        <div class="mt-4 num-big text-7xl">1</div>
+        <div class="mt-3 text-paper/70">экспертная статья</div>
+      </div>
+
+      <div class="hidden md:flex justify-center">
+        <div class="num-big text-7xl text-accent">=</div>
+      </div>
+      <div class="md:hidden text-center text-accent num-big text-5xl">↓</div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">1</div>
+          <div class="mt-1 text-[13px] text-paper/70">пост для Telegram-канала</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">20</div>
+          <div class="mt-1 text-[13px] text-paper/70">коротких заметок для Threads</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">5</div>
+          <div class="mt-1 text-[13px] text-paper/70">статей для Дзена</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">1</div>
+          <div class="mt-1 text-[13px] text-paper/70">письмо для рассылки</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">FAQ</div>
+          <div class="mt-1 text-[13px] text-paper/70">блок ответов на сайте</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">"</div>
+          <div class="mt-1 text-[13px] text-paper/70">карточки с цитатами</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">SEO</div>
+          <div class="mt-1 text-[13px] text-paper/70">сниппеты для поиска</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">+</div>
+          <div class="mt-1 text-[13px] text-paper/70">пополнение базы знаний</div>
+        </div>
+        <div class="rounded-xl border border-paper/15 bg-paper/[0.04] p-4">
+          <div class="num-big text-3xl text-accent">×30</div>
+          <div class="mt-1 text-[13px] text-paper/70">точек касания с аудиторией</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ ECONOMICS ============ -->
+<section id="economics" class="relative py-24 md:py-32 border-t hairline">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-muted">
+      <span class="w-8 h-px bg-muted/40"></span> 07 — Экономика проекта
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Сколько это<br/>принесёт денег
+    </h2>
+
+    <p class="reveal mt-6 max-w-3xl text-muted text-lg">
+      Простая формула: посетители из поиска × конверсия в покупку курса × цена курса.
+      Считаем три сценария — от осторожного до сильного.
+    </p>
+
+    <!-- Formula -->
+    <div class="reveal mt-12 card p-6 md:p-8">
+      <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-4 md:gap-3 items-center text-center">
+        <div class="rounded-xl bg-paperdim p-5">
+          <div class="text-[11px] uppercase tracking-widest text-muted">Посетители</div>
+          <div class="mt-2 num-big text-3xl">5 000</div>
+          <div class="mt-1 text-[12px] text-muted">из Яндекса и Google в месяц</div>
+        </div>
+        <div class="num-big text-2xl text-muted hidden md:block">×</div>
+        <div class="md:hidden text-muted">×</div>
+        <div class="rounded-xl bg-paperdim p-5">
+          <div class="text-[11px] uppercase tracking-widest text-muted">Конверсия</div>
+          <div class="mt-2 num-big text-3xl">0,75%</div>
+          <div class="mt-1 text-[12px] text-muted">в покупку курса (норма 0,5–1%)</div>
+        </div>
+        <div class="num-big text-2xl text-muted hidden md:block">×</div>
+        <div class="md:hidden text-muted">×</div>
+        <div class="rounded-xl bg-paperdim p-5">
+          <div class="text-[11px] uppercase tracking-widest text-muted">Цена курса</div>
+          <div class="mt-2 num-big text-3xl">13 000 ₽</div>
+          <div class="mt-1 text-[12px] text-muted">средний чек</div>
+        </div>
+        <div class="num-big text-2xl text-muted hidden md:block">=</div>
+        <div class="md:hidden text-muted">=</div>
+        <div class="rounded-xl bg-ink text-paper p-5">
+          <div class="text-[11px] uppercase tracking-widest text-paper/60">В месяц</div>
+          <div class="mt-2 num-big text-3xl text-accent">487 500 ₽</div>
+          <div class="mt-1 text-[12px] text-paper/60">≈ 37 учеников курса</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three scenarios -->
+    <div class="reveal-stagger mt-8 grid md:grid-cols-3 gap-5">
+      <div class="card p-7">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Осторожный сценарий</div>
+        <div class="mt-4 num-big text-4xl">195 000 ₽</div>
+        <div class="mt-1 text-[13px] text-muted">в месяц с курса</div>
+        <div class="mt-6 h-px bg-line"></div>
+        <ul class="mt-5 space-y-2 text-[13.5px] text-graphite">
+          <li>3 000 посетителей × 0,5%</li>
+          <li>= 15 учеников курса × 13 000 ₽</li>
+          <li class="text-muted">достижимо за ~2 мес</li>
+        </ul>
+      </div>
+      <div class="card p-7 border-accent/30" style="box-shadow: 0 0 0 1px rgba(15,118,110,.2) inset;">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-widest text-accent bg-accentlt">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span> базовый
+        </div>
+        <div class="mt-4 num-big text-4xl text-accent">487 500 ₽</div>
+        <div class="mt-1 text-[13px] text-muted">в месяц с курса</div>
+        <div class="mt-6 h-px bg-line"></div>
+        <ul class="mt-5 space-y-2 text-[13.5px] text-graphite">
+          <li>5 000 посетителей × 0,75%</li>
+          <li>= 37 учеников курса × 13 000 ₽</li>
+          <li class="text-muted">достижимо за ~3–4 мес</li>
+        </ul>
+      </div>
+      <div class="card p-7">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Сильный сценарий</div>
+        <div class="mt-4 num-big text-4xl">1 040 000 ₽</div>
+        <div class="mt-1 text-[13px] text-muted">в месяц с курса</div>
+        <div class="mt-6 h-px bg-line"></div>
+        <ul class="mt-5 space-y-2 text-[13.5px] text-graphite">
+          <li>8 000 посетителей × 1%</li>
+          <li>= 80 учеников курса × 13 000 ₽</li>
+          <li class="text-muted">4+ мес и регулярные публикации</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Payback -->
+    <div class="reveal mt-10 grid md:grid-cols-2 gap-5">
+      <div class="card p-7">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Инвестиции в запуск</div>
+        <div class="mt-4 flex items-baseline gap-3">
+          <span class="num-big text-3xl">65 000 ₽</span>
+          <span class="text-muted">сайт</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-3">
+          <span class="num-big text-3xl">от 45 000 ₽</span>
+          <span class="text-muted">/мес — AI-помощник</span>
+        </div>
+        <p class="mt-5 text-[14px] text-muted leading-relaxed">
+          Сайт — единоразово. AI-помощник — подписка, можно подключить позже,
+          когда блог уже наберёт трафик.
+        </p>
+      </div>
+      <div class="card p-7 bg-ink text-paper border-ink relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-56 h-56 rounded-full" style="background:radial-gradient(closest-side, rgba(15,118,110,.22), transparent 70%);"></div>
+        <div class="relative">
+          <div class="text-[11px] uppercase tracking-widest text-paper/60">Окупаемость</div>
+          <div class="mt-4 num-big text-3xl text-accent">2–4 месяца</div>
+          <div class="mt-1 text-[13px] text-paper/70">после выхода блога на 3 000+ посетителей</div>
+          <p class="mt-5 text-[14px] text-paper/75 leading-relaxed">
+            Дальше блог продолжает приводить аудиторию ежемесячно — даже без новых вложений.
+            Это и есть «актив»: один раз построили — годами работает.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="reveal mt-8 max-w-3xl text-[13px] text-muted">
+      Цифры — ориентир. Точные показатели зависят от частоты публикаций, тематики статей
+      и состояния конкуренции в вашей нише. Перед запуском мы делаем диагностику и фиксируем
+      реалистичный план.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="relative py-24 md:py-32 border-t hairline">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+    <div class="reveal flex items-center gap-3 text-[12px] uppercase tracking-widest text-muted">
+      <span class="w-8 h-px bg-muted/40"></span> 08 — Стоимость
+    </div>
+
+    <h2 class="reveal mt-5 font-display tracking-tightest text-[36px] md:text-[58px] leading-[1.02] max-w-4xl">
+      Условия запуска
+    </h2>
+
+    <p class="reveal mt-6 max-w-2xl text-muted text-lg">
+      Стартовая инвестиция — это фундамент. AI-слой подключается отдельно,
+      когда платформа готова к масштабированию.
+    </p>
+
+    <div class="reveal mt-14 grid md:grid-cols-2 gap-6">
+      <!-- Tier 1 -->
+      <div class="card price-card p-8 md:p-10">
+        <div class="accent-blob"></div>
+        <div class="relative">
+          <div class="chip"><span class="dot"></span>Тариф 01 · Фундамент</div>
+          <h3 class="mt-5 font-display tracking-tightest text-[30px] md:text-[36px] leading-tight">
+            Экспертный SEO-сайт
+          </h3>
+          <div class="mt-7 flex items-baseline gap-2">
+            <div class="num-big text-6xl md:text-7xl">65&thinsp;000</div>
+            <div class="text-muted">₽</div>
+          </div>
+          <div class="mt-1 text-[13px] text-muted">единоразово, под ключ</div>
+
+          <div class="mt-8 h-px bg-line"></div>
+
+          <ul class="mt-7 space-y-3 text-[14.5px]">
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Дизайн и разработка</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Экспертный блог и категории</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>SEO-структура и метаданные</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Адаптивная mobile-first вёрстка</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Базовая оптимизация скорости</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Готовность к подключению AI-модулей</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="card price-card p-8 md:p-10 bg-ink text-paper border-ink">
+        <div class="accent-blob"></div>
+        <div class="relative">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] uppercase tracking-widest border border-paper/20 text-paper/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Тариф 02 · AI-помощник
+          </div>
+          <h3 class="mt-5 font-display tracking-tightest text-[30px] md:text-[36px] leading-tight">
+            AI-помощник для контента
+          </h3>
+
+          <div class="mt-7 flex items-baseline gap-2">
+            <div class="num-big text-6xl md:text-7xl">от 45 000</div>
+            <div class="text-paper/60">₽ / мес</div>
+          </div>
+          <div class="mt-1 text-[13px] text-paper/60">подписка · точная цена после диагностики</div>
+
+          <div class="mt-3 text-[13px] text-paper/70">
+            <span class="text-paper">+ настройка 50 000 ₽</span> — единоразово на старте
+          </div>
+
+          <div class="mt-8 h-px bg-paper/15"></div>
+
+          <ul class="mt-7 space-y-3 text-[14.5px] text-paper/85">
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Из одной статьи — посты для всех каналов</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Автопубликация в Telegram, Дзен, рассылку</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>FAQ и SEO-сниппеты на сайт автоматически</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Каждая публикация — на проверке у вас</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>AI учится на ваших текстах</li>
+            <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Можно подключить позже, не сразу</li>
+          </ul>
+
+          <a href="#cta" class="mt-9 inline-flex items-center gap-2 text-paper border-b border-paper/30 hover:border-accent pb-1 transition">
+            Обсудить запуск
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ FINAL CTA ============ -->
+<section id="cta" class="relative py-28 md:py-40 border-t hairline overflow-hidden">
+  <div class="glow" style="width:620px;height:620px;top:-180px;right:-160px;"></div>
+  <div class="glow" style="width:420px;height:420px;bottom:-180px;left:-100px;opacity:.6;"></div>
+
+  <div class="relative max-w-5xl mx-auto px-6 md:px-10 text-center">
+    <div class="reveal chip mx-auto"><span class="dot"></span>Следующий шаг</div>
+
+    <h2 class="reveal mt-8 font-display tracking-tightest text-[44px] md:text-[78px] leading-[1.0]">
+      Запустим сайт за <span class="italic text-accent">3 недели</span><br/>
+      и начнём продавать курс из поиска.
+    </h2>
+
+    <p class="reveal mt-8 max-w-2xl mx-auto text-muted text-lg">
+      Сначала диагностика: смотрим вашу нишу, конкурентов, поисковые запросы.
+      Фиксируем реалистичный план по трафику и продажам — и только потом запускаемся.
+    </p>
+
+    <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-3">
+      <a href="#" class="btn-primary text-base">
+        Обсудить запуск проекта
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#solution" class="btn-ghost text-base">Перечитать решение</a>
+    </div>
+
+    <div class="reveal mt-14 grid md:grid-cols-3 gap-4 text-left">
+      <div class="card p-5">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Срок запуска фундамента</div>
+        <div class="mt-2 font-medium">≈ 3 недели</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Подключение AI-слоя</div>
+        <div class="mt-2 font-medium">после готовности сайта</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-[11px] uppercase tracking-widest text-muted">Формат работы</div>
+        <div class="mt-2 font-medium">партнёрский, не агентский</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t hairline py-10">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[13px] text-muted">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-full bg-ink flex items-center justify-center text-paper text-xs font-display">B</div>
+      <span>Предложение подготовлено персонально для Марины Башко · конфиденциально</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <span>© 2026</span>
+      <a href="#" class="hover:text-accent transition">К началу ↑</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+
+  // Small parallax on hero glows
+  const glows = document.querySelectorAll('.glow');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    glows.forEach((g, i) => {
+      g.style.transform = `translateY(${y * (i % 2 === 0 ? -0.06 : 0.04)}px)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
